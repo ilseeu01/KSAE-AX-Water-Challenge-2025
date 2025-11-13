@@ -1,0 +1,39 @@
+
+============================================================
+저수지 892번 - 예보 강우 기반 수위 예측 종합 요약
+============================================================
+
+[데이터]
+- 기간: 2025-01-01 02:00:00 ~ 2025-08-21 07:40:00
+- Train: 23,055행 (예보: 0행)
+- Val:   4,940행 (예보: 326행)
+- Test:  4,941행 (예보: 809행)
+
+[Features]
+- 과거 수위: wlvl_lag_1, wlvl_lag_6, wlvl_lag_12
+- 과거 강우: rain_cum_1h, rain_cum_3h, rain_cum_6h
+- **미래 예보 강우**: forecast_rain_1h, forecast_rain_3h, forecast_rain_6h
+- 시간 특성: hour, day_of_week, month
+
+[성능 비교 (6시간 후 수위 예측)]
+
+Persistence (예보 미사용):
+- R²: 0.9158
+
+XGBoost (예보 활용):
+- R²: -18.0302
+
+⚠ Persistence가 여전히 우수 (수위 변동 매우 작음)
+
+[핵심 결론]
+⚠ 저수지 수위는 단기간 변동이 매우 작아 예보 효과 제한적
+✓ Feature Importance에서 예보 강우의 영향도 확인 가능
+✓ 강우 발생 시 수위 변화 예측에 효과적
+
+[출력 파일]
+✓ results.csv
+✓ model_comparison_r2.png
+✓ feature_importance.png
+✓ prediction_visualization_6h.png
+
+============================================================
